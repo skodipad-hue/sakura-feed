@@ -1,0 +1,151 @@
+/* Global reset + dark theme */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0f172a; /* slate-950 */
+    color: #e2e8f0;            /* slate-200 */
+    font-family: "Inter", sans-serif;
+}
+
+/* Container */
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Navbar */
+.navEle {
+    background: #1e293b; /* slate-800 */
+    padding: 15px 20px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #334155;
+}
+
+.logo {
+    color: #34d399; /* emerald-400 */
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.innerNav {
+    display: flex;
+    gap: 12px;
+}
+
+/* Navbar Buttons */
+.navBtn {
+    padding: 6px 14px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #e2e8f0;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+    font-size: 14px;
+}
+
+.navBtn:hover {
+    background: #334155;
+}
+
+/* User section */
+.addThing {
+    margin-top: 20px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 16px;
+}
+
+.addThing img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid #34d399;
+}
+
+.userName {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Post card */
+.postCard {
+    margin-top: 20px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 15px;
+    border-radius: 16px;
+    display: flex;
+    gap: 15px;
+    transition: border 0.2s ease;
+}
+
+.postCard:hover {
+    border-color: #34d399;
+}
+
+/* Avatar inside posts */
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid #475569;
+}
+
+/* Content inside post */
+.postContent {
+    flex: 1;
+}
+
+.postName {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.postText {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+/* ADMIN MAIN CARD (Top Profile) */
+.adminCard {
+    border: 2px solid #fbbf24; /* amber-400 */
+    background: #1e1b09;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+}
+
+.adminAvatar {
+    border: 3px solid #fbbf24;
+}
+
+.adminName {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fbbf24;
+}
+
+/* ADMIN POST CARD */
+.adminPostCard {
+    border: 2px solid #fbbf24;
+    background: #1e1b09;
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+}
+
+.adminPostAvatar {
+    border: 2px solid #fbbf24;
+}
+
+.adminPostName {
+    color: #fbbf24;
+    font-weight: 700;
+}

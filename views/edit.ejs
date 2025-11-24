@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Post • SakuraFeed</title>
+
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-rose-100 text-slate-900 antialiased">
+
+  <!-- FULL PAGE FLEX -->
+  <div class="min-h-screen flex flex-col">
+
+    <!-- NAVBAR (same as feed) -->
+    <nav class="w-full bg-white/80 border-b border-rose-200/80 backdrop-blur-sm shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-rose-500/90 flex items-center justify-center shadow-md">
+            <span class="text-lg text-white">🌸</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-base sm:text-lg font-semibold text-rose-600 tracking-tight">
+              SakuraFeed
+            </span>
+            <span class="text-[11px] sm:text-xs text-rose-400 uppercase tracking-[0.18em]">
+              edit post
+            </span>
+          </div>
+        </div>
+
+        <a
+          href="/posts"
+          class="inline-flex items-center justify-center px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium
+                 bg-rose-100 text-rose-600 border border-rose-200 hover:bg-rose-200 hover:border-rose-300 transition"
+        >
+          Back to Feed
+        </a>
+      </div>
+    </nav>
+
+    <!-- MAIN EDIT AREA -->
+    <main class="flex-1 flex justify-center px-3 sm:px-4 py-6 sm:py-10">
+      <div class="w-full max-w-xl">
+
+        <!-- CARD -->
+        <section
+          class="bg-white/95 border border-rose-200 rounded-3xl px-4 sm:px-6 py-5 sm:py-6 shadow-sm
+                 flex flex-col gap-4"
+        >
+          <!-- Header -->
+          <div class="flex items-center justify-between gap-3">
+            <h1 class="text-base sm:text-lg font-semibold text-slate-900">
+              Edit Post
+            </h1>
+            <p class="text-[11px] sm:text-xs text-rose-400">
+              @<%= post.username %>
+            </p>
+          </div>
+
+          <!-- Preview row -->
+          <div class="flex gap-3 sm:gap-4 items-start">
+            <div class="flex-shrink-0">
+              <img
+                src="<%= post.imageUrl %>"
+                alt="<%= post.username %> avatar"
+                class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-rose-300 shadow-sm"
+              />
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm sm:text-base font-semibold text-slate-900">
+                @<%= post.username %>
+              </p>
+              <p class="mt-1 text-xs sm:text-sm text-slate-500">
+                Update your Sakura thought 🌸
+              </p>
+            </div>
+          </div>
+
+          <!-- EDIT FORM -->
+          <form
+            method="post"
+            action="/posts/<%= post.id %>/edit?_method=PATCH"
+            class="flex flex-col gap-4 mt-1"
+          >
+            <!-- Content textarea -->
+            <div class="flex flex-col gap-1">
+              <label for="content" class="text-xs sm:text-sm font-medium text-slate-700">
+                Post content
+              </label>
+              <textarea
+                id="content"
+                name="content"
+                rows="5"
+                class="w-full rounded-2xl border border-rose-200 bg-rose-50/50 px-3 py-2 text-sm sm:text-base
+                       text-slate-800 outline-none focus:ring-2 focus:ring-rose-300 focus:border-rose-400 resize-y"
+              ><%= post.content %></textarea>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3 justify-end">
+              <a
+                href="/posts"
+                class="px-3 sm:px-4 py-1.5 rounded-full border border-rose-200 bg-white
+                       text-rose-500 text-xs sm:text-sm font-medium hover:bg-rose-50 hover:border-rose-300 transition"
+              >
+                Cancel
+              </a>
+
+              <button
+                type="submit"
+                class="px-3 sm:px-4 py-1.5 rounded-full border border-rose-500 bg-rose-500
+                       text-white text-xs sm:text-sm font-medium shadow-sm hover:bg-rose-600 hover:border-rose-600
+                       active:scale-[0.97] transition"
+              >
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-4 text-center text-[11px] sm:text-xs text-rose-400/80">
+      Built with 🌸 Tailwind & EJS
+    </footer>
+  </div>
+</body>
+</html>

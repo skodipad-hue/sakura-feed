@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View Post • SakuraFeed</title>
+
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-rose-100 text-slate-900 antialiased">
+
+  <!-- FULL PAGE FLEX -->
+  <div class="min-h-screen flex flex-col">
+
+    <!-- NAVBAR (same style as feed) -->
+    <nav class="w-full bg-white/80 border-b border-rose-200/80 backdrop-blur-sm shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-rose-500/90 flex items-center justify-center shadow-md">
+            <span class="text-lg text-white">🌸</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-base sm:text-lg font-semibold text-rose-600 tracking-tight">
+              SakuraFeed
+            </span>
+            <span class="text-[11px] sm:text-xs text-rose-400 uppercase tracking-[0.18em]">
+              view post
+            </span>
+          </div>
+        </div>
+
+        <a
+          href="/posts"
+          class="inline-flex items-center justify-center px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium
+                 bg-rose-100 text-rose-600 border border-rose-200 hover:bg-rose-200 hover:border-rose-300 transition"
+        >
+          Back to Feed
+        </a>
+      </div>
+    </nav>
+
+    <!-- MAIN AREA -->
+    <main class="flex-1 flex justify-center px-3 sm:px-4 py-6 sm:py-10">
+      <div class="w-full max-w-xl">
+
+        <!-- POST CARD -->
+        <section
+          class="bg-white/95 border border-rose-200 rounded-3xl px-4 sm:px-6 py-5 sm:py-6 shadow-sm flex flex-col gap-4"
+        >
+          <!-- Top: avatar + username -->
+          <div class="flex gap-3 sm:gap-4 items-start">
+            <div class="flex-shrink-0">
+              <img
+                src="<%= post.imageUrl %>"
+                alt="<%= post.username %> avatar"
+                class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-rose-300 shadow-sm"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <p class="text-sm sm:text-base font-semibold text-slate-900">
+                @<%= post.username %>
+              </p>
+              <p class="mt-1 text-xs sm:text-sm text-slate-500">
+                Viewing this Sakura thought 🌸
+              </p>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="pl-0 sm:pl-14">
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">
+              <%= post.content %>
+            </p>
+          </div>
+
+          <!-- Actions -->
+          <div class="pl-0 sm:pl-14 mt-3 flex flex-wrap gap-2 sm:gap-3 text-xs sm:text-sm">
+            <a
+              href="/posts/<%= post.id %>/edit"
+              class="px-3 sm:px-4 py-1.5 rounded-full border border-rose-200 bg-white
+                     text-rose-500 font-medium hover:bg-rose-50 hover:border-rose-300 transition"
+            >
+              Edit
+            </a>
+
+            <form
+              action="/posts/<%= post.id %>?_method=DELETE"
+              method="POST"
+              class="inline"
+            >
+              <button
+                type="submit"
+                class="px-3 sm:px-4 py-1.5 rounded-full border border-rose-400 bg-rose-500
+                       text-white font-medium hover:bg-rose-600 hover:border-rose-500 transition"
+              >
+                Delete
+              </button>
+            </form>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-4 text-center text-[11px] sm:text-xs text-rose-400/80">
+      Built with 🌸 Tailwind & EJS
+    </footer>
+  </div>
+</body>
+</html>
